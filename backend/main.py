@@ -1,7 +1,21 @@
 from contextlib import asynccontextmanager
+import importlib
+from pathlib import Path
+import sys
 import time
+import types
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+
+# Support both repo-root (`backend.main:app`) and Vercel `root: "backend"` (`main:app`)
+_BACKEND_DIR = Path(__file__).resolve().parent
+if "backend" not in sys.modules:
+    try:
+        importlib.import_module("backend.api")
+    except ModuleNotFoundError:
+        _backend_pkg = types.ModuleType("backend")
+        _backend_pkg.__path__ = [str(_BACKEND_DIR)]
+        sys.modules["backend"] = _backend_pkg
 
 from backend.api.core.config import settings
 from backend.api.core.exceptions import register_exception_handlers
@@ -24,8 +38,9 @@ app = FastAPI(
     title=settings.PROJECT_NAME,
     version=settings.VERSION,
     description="Production-grade AI Interview Preparation Platform powered by FastAPI, SQLAlchemy, ChromaDB RAG, and Google Gemini.",
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json",
     lifespan=lifespan,
 )
 
@@ -64,7 +79,7 @@ def root():
     return {
         "message": f"Welcome to {settings.PROJECT_NAME} API",
         "version": settings.VERSION,
-        "docs": "/docs",
+        "docs": "/api/docs",
         "health": f"{settings.API_V1_STR}/health",
     }
 
