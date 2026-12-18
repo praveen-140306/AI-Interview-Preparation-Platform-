@@ -1,0 +1,6 @@
+{
+  "name": "AI Interview Preparation Platform",
+  "description": "RAG-powered AI Interview Prep platform with PDF resume and Job Description analysis, vector retrieval, mock interviews, answer evaluation, and ATS feedback.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

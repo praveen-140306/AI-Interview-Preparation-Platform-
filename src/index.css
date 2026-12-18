@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode in Tailwind v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic Theme Tokens */
+:root,
+[data-theme="light"] {
+  --app-bg: #f6f8fc;
+  --app-surface: #ffffff;
+  --app-surface-muted: #eef2f7;
+  --app-border: #e2e8f0;
+  --app-text: #0f172a;
+  --app-text-muted: #475569;
+  --hero-gradient: linear-gradient(135deg, #0f766e 0%, #0284c7 55%, #2563eb 100%);
+  --accent-gradient: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+}
+
+[data-theme="ocean"] {
+  --app-bg: #f0f9ff;
+  --app-surface: #ffffff;
+  --app-surface-muted: #e0f2fe;
+  --app-border: #bae6fd;
+  --app-text: #0c4a6e;
+  --app-text-muted: #0369a1;
+  --hero-gradient: linear-gradient(135deg, #0369a1 0%, #0891b2 55%, #0d9488 100%);
+  --accent-gradient: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+}
+
+[data-theme="warm"] {
+  --app-bg: #fdfaf6;
+  --app-surface: #ffffff;
+  --app-surface-muted: #f5efe6;
+  --app-border: #e7dfd3;
+  --app-text: #1c1917;
+  --app-text-muted: #57534e;
+  --hero-gradient: linear-gradient(135deg, #c2410c 0%, #d97706 55%, #0d9488 100%);
+  --accent-gradient: linear-gradient(135deg, #ea580c 0%, #d97706 100%);
+}
+
+[data-theme="dark"] {
+  --app-bg: #0b1120;
+  --app-surface: #111827;
+  --app-surface-muted: #1e293b;
+  --app-border: #1e293b;
+  --app-text: #f1f5f9;
+  --app-text-muted: #94a3b8;
+  --hero-gradient: linear-gradient(135deg, #0f172a 0%, #134e4a 55%, #1e3a8a 100%);
+  --accent-gradient: linear-gradient(135deg, #14b8a6 0%, #3b82f6 100%);
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  }
+  code, pre, .font-mono {
+    font-family: 'Fira Code', monospace;
+  }
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+.theme-app-bg {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+.theme-surface {
+  background-color: var(--app-surface);
+  border-color: var(--app-border);
+}
+
+.theme-hero {
+  background: var(--hero-gradient);
+}
+
+.theme-accent-btn {
+  background: var(--accent-gradient);
+}
+
+/* Glassmorphism & Subtle Shadows */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.glow-indigo {
+  box-shadow: 0 10px 25px -8px rgba(13, 148, 136, 0.35);
+}
+
+.glow-purple {
+  box-shadow: 0 10px 25px -8px rgba(2, 132, 199, 0.35);
+}
+
+.glow-emerald {
+  box-shadow: 0 10px 25px -8px rgba(16, 185, 129, 0.35);
+}
+
+/* Animated Shimmer & Pulse Utilities */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.96); opacity: 0.9; }
+  50% { transform: scale(1.04); opacity: 0.65; }
+  100% { transform: scale(0.96); opacity: 0.9; }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s infinite ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.3);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
